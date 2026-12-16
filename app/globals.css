@@ -179,3 +179,231 @@
     transform: none !important;
   }
 }
+
+/* ---------- o enxame: cursores que montam a página */
+:root {
+  --sel-etiqueta: #1b8cf2;
+  --marcador: #ff3e9a;
+}
+html.monta [data-camada] {
+  opacity: 0;
+}
+html.monta [data-reveal],
+html.enxame [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+html.enxame footer {
+  padding-bottom: 84px;
+}
+.enx {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  pointer-events: none;
+}
+.enx-agente {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  will-change: transform;
+}
+.enx-agente svg {
+  width: 19px;
+  height: 19px;
+  fill: var(--cor);
+  stroke: #fff;
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 50%));
+}
+.enx-agente span {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--cor);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.enx-agente.trabalha span {
+  opacity: 1;
+}
+.enx-agente.copia svg + span::before {
+  content: "+ ";
+}
+.enx-caixa {
+  position: absolute;
+  display: none;
+  border: 1px solid var(--sel);
+  background: rgb(62 162 255 / 7%);
+}
+.enx-caixa.esboco {
+  background: rgb(255 255 255 / 4%);
+  border-color: rgb(62 162 255 / 45%);
+}
+.enx-caixa span {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--sel-etiqueta);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.enx-caixa.esboco span {
+  display: none;
+}
+.enx-guia {
+  position: absolute;
+  display: none;
+  width: 1px;
+  background: var(--marcador);
+  box-shadow: 0 0 8px var(--marcador);
+}
+.enx-fantasma {
+  position: absolute !important;
+  margin: 0 !important;
+  overflow: hidden;
+  outline: 1px solid var(--sel);
+  transition: none !important;
+}
+.enx-marca {
+  position: absolute;
+  left: calc(50% - 44px);
+  top: calc(50% - 44px);
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 0 40px rgb(232 38 28 / 55%));
+}
+.enx-barra {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 16px);
+  padding: 6px 8px 6px 12px;
+  border: 1px solid var(--fio-forte);
+  border-radius: 999px;
+  background: rgb(19 16 16 / 92%);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 55%);
+}
+.enx-avatares {
+  display: flex;
+}
+.enx-avatares i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #131010;
+  margin-left: -6px;
+}
+.enx-avatares i:first-child {
+  margin-left: 0;
+}
+.enx-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 208px;
+  line-height: 1.25;
+}
+.enx-info b {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.enx-info small {
+  font-size: 10px;
+  color: var(--texto-3);
+  font-variant-numeric: tabular-nums;
+}
+.enx-info u {
+  display: block;
+  height: 2px;
+  margin-top: 3px;
+  border-radius: 9px;
+  background: var(--fio);
+  overflow: hidden;
+}
+.enx-info s {
+  display: block;
+  height: 100%;
+  background: var(--vermelho);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.3s;
+}
+.enx-barra button {
+  min-height: 44px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto-2);
+  transition: background 0.2s, color 0.2s;
+}
+.enx-barra button:hover {
+  color: var(--texto);
+  background: var(--fio);
+}
+.enx-barra [data-tour] {
+  background: var(--vermelho);
+  color: #fff;
+  min-width: 64px;
+}
+.enx-vel {
+  display: flex;
+}
+.enx-vel button[aria-pressed="true"] {
+  color: var(--texto);
+  background: var(--fio-forte);
+}
+@media (max-width: 760px) {
+  .enx-avatares {
+    display: none;
+  }
+  .enx-info {
+    width: auto;
+    flex: 1;
+  }
+  .enx-info b {
+    max-width: 92px;
+  }
+  .enx-info small {
+    display: none;
+  }
+  .enx-barra {
+    gap: 2px;
+  }
+  .enx-barra button {
+    min-width: 32px;
+    padding: 0 6px;
+  }
+  .enx-barra [data-tour] {
+    min-width: 52px;
+  }
+  .enx-agente span {
+    display: none;
+  }
+}

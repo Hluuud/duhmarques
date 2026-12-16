@@ -41,20 +41,20 @@ export function Contact() {
     "w-full rounded-md border border-fio-forte bg-background px-4 py-3 text-base text-texto outline-none transition-colors placeholder:text-texto-3 focus:border-vermelho"
 
   return (
-    <section id="contato" className="border-t border-fio py-20 min-[761px]:py-28">
+    <section id="contato" data-montagem className="border-t border-fio py-20 min-[761px]:py-28">
       <div className="conteiner grid gap-14 min-[1100px]:grid-cols-2">
         <Reveal>
-          <p className="rotulo">04 / Contato</p>
-          <h2 className="titulo-cond mt-4 min-[761px]:text-[80px]">
+          <p data-camada="texto" className="rotulo">04 / Contato</p>
+          <h2 data-camada="titulo" data-ajusta="100,40" className="titulo-cond mt-4 min-[761px]:text-[80px]">
             Tem algum projeto
             <br />
             <span className="text-vermelho-texto">em mente?</span>
           </h2>
-          <p className="mt-6 text-lg text-texto-2">Vamos conversar!</p>
+          <p data-camada="texto" className="mt-6 text-lg text-texto-2">Vamos conversar!</p>
 
-          <ul className="mt-10 divide-y divide-fio border-y border-fio">
+          <ul data-duplica className="mt-10 divide-y divide-fio border-y border-fio">
             {socialLinks.map((link) => (
-              <li key={link.label}>
+              <li data-camada="bloco" key={link.label}>
                 <a
                   href={link.href}
                   target="_blank"
@@ -77,6 +77,7 @@ export function Contact() {
 
         <Reveal delay={0.1}>
           <form
+            data-camada="bloco"
             onSubmit={handleSubmit}
             className="space-y-5 rounded-xl border border-fio bg-superficie p-6 min-[761px]:p-8"
           >

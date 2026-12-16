@@ -106,11 +106,11 @@ const tiers = {
 
 export function Skills() {
   return (
-    <section id="skills" className="border-t border-fio py-20 min-[761px]:py-28">
+    <section id="skills" data-montagem className="border-t border-fio py-20 min-[761px]:py-28">
       <div className="conteiner">
         <Reveal>
-          <p className="rotulo">02 / Habilidades & Ferramentas</p>
-          <h2 className="titulo-cond mt-4">
+          <p data-camada="texto" className="rotulo">02 / Habilidades & Ferramentas</p>
+          <h2 data-camada="titulo" className="titulo-cond mt-4">
             Tecnologias e competências
             <br />
             <span className="text-vermelho-texto">que domino</span>
@@ -118,9 +118,9 @@ export function Skills() {
           </h2>
         </Reveal>
 
-        <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-fio bg-fio min-[761px]:grid-cols-2 min-[1100px]:grid-cols-3">
+        <div data-duplica className="mt-12 grid gap-px overflow-hidden rounded-xl border border-fio bg-fio min-[761px]:grid-cols-2 min-[1100px]:grid-cols-3">
           {skillCategories.map((category) => (
-            <div key={category.title} className="bg-background p-6">
+            <div data-camada="bloco" key={category.title} className="bg-background p-6">
               <Reveal>
                 <div className="flex items-center gap-3">
                   <span className="anel">{category.icon}</span>

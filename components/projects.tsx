@@ -56,11 +56,11 @@ export function Projects() {
   const nenhum = !visiveis.some((p) => aba === "Todos" || p.category === aba)
 
   return (
-    <section id="projetos" className="border-t border-fio py-20 min-[761px]:py-28">
+    <section id="projetos" data-montagem className="border-t border-fio py-20 min-[761px]:py-28">
       <div className="conteiner">
         <Reveal>
-          <p className="rotulo">01 / Projetos selecionados</p>
-          <h2 className="titulo-grot mt-4">
+          <p data-camada="texto" className="rotulo">01 / Projetos selecionados</p>
+          <h2 data-camada="titulo" data-ajusta="120,30" className="titulo-grot mt-4">
             Alguns dos meus
             <br />
             trabalhos recentes<span className="pq" />
@@ -68,7 +68,7 @@ export function Projects() {
         </Reveal>
 
         <div className="mt-10 flex flex-col gap-4 border-b border-fio min-[761px]:flex-row min-[761px]:items-center min-[761px]:justify-between">
-          <div className="flex gap-6">
+          <div data-camada="bloco" data-teste="1,0" className="flex gap-6">
             {abas.map((nome) => (
               <button
                 key={nome}
@@ -81,7 +81,7 @@ export function Projects() {
               </button>
             ))}
           </div>
-          <label className="mb-3 flex min-h-11 items-center gap-2 rounded-md border border-fio-forte px-3 text-texto-3 focus-within:border-vermelho min-[761px]:mb-2 min-[761px]:w-72">
+          <label data-camada="bloco" className="mb-3 flex min-h-11 items-center gap-2 rounded-md border border-fio-forte px-3 text-texto-3 focus-within:border-vermelho min-[761px]:mb-2 min-[761px]:w-72">
             <Search className="size-4" />
             <input
               type="search"
@@ -109,11 +109,12 @@ export function Projects() {
             </button>
           </div>
         ) : (
-          <div className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 min-[761px]:mx-0 min-[761px]:grid min-[761px]:grid-cols-2 min-[761px]:gap-6 min-[761px]:overflow-visible min-[761px]:px-0 min-[761px]:pb-0">
+          <div data-duplica className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 min-[761px]:mx-0 min-[761px]:grid min-[761px]:grid-cols-2 min-[761px]:gap-6 min-[761px]:overflow-visible min-[761px]:px-0 min-[761px]:pb-0">
             {visiveis.map((project) => {
               const fora = aba !== "Todos" && project.category !== aba
               return (
                 <article
+                  data-camada="bloco"
                   key={project.title}
                   inert={fora}
                   className={`group flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-xl border border-fio bg-superficie transition-opacity duration-300 min-[761px]:w-auto ${fora ? "opacity-25" : ""}`}
