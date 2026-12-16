@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://duhmarques.vercel.app/sitemap.xml",
+    sitemap: "https://duhmarques.com/sitemap.xml",
   }
 }

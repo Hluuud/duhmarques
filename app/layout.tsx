@@ -7,7 +7,7 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" })
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
 
-const siteUrl = "https://duhmarques.vercel.app"
+const siteUrl = "https://duhmarques.com"
 
 const title = "Luiz Eduardo Marques | Automação & DevOps"
 const description =

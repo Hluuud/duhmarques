@@ -2,7 +2,7 @@
 
 Portfólio pessoal de **Luiz Eduardo Marques**, profissional de tecnologia especializado em automação de processos, DevOps, infraestrutura e IoT para Indústria 4.0.
 
-🔗 [duhmarques.vercel.app](https://duhmarques.vercel.app)
+🔗 [duhmarques.com](https://duhmarques.com)
 
 ## Stack
 
