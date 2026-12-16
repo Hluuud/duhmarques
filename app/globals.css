@@ -407,3 +407,14 @@ html.enxame footer {
     display: none;
   }
 }
+
+/* quem não está trabalhando sai da frente do conteúdo */
+.enx-agente {
+  transition: opacity 0.6s;
+}
+.enx.montando .enx-agente:not(.trabalha) {
+  opacity: 0.16;
+}
+.enx.quieto .enx-agente:not(.trabalha) {
+  opacity: 0;
+}

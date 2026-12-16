@@ -87,7 +87,7 @@ export function iniciaEnxame(): () => void {
     const p = [{ x: k * W, y: -50 }, { x: W + 50, y: k * H }, { x: k * W, y: H + 50 }, { x: -70, y: k * H }][lado]
     const a: Agente = {
       el, ...p, livre: true, fase: Math.random() * 6.28,
-      casa: { x: (0.06 + Math.random() * 0.86) * W, y: (0.12 + Math.random() * 0.74) * H },
+      casa: { x: (Math.random() < 0.5 ? 0.008 + Math.random() * 0.04 : 0.94 + Math.random() * 0.04) * W, y: (0.12 + Math.random() * 0.74) * H },
     }
     agentes.push(a)
     return a
@@ -303,12 +303,16 @@ export function iniciaEnxame(): () => void {
           return
         }
         a.livre = false
+        a.el.classList.add("trabalha")
         gsap.to(a, {
           x: r.left + r.width / 2, y: r.top + r.height / 2, duration: 0.7, ease: "power2.inOut",
           onComplete: () => {
             if (!grupo.dataset.tocado) b.click()
             gsap.fromTo(a.el.firstElementChild, { scale: 0.7 }, { scale: 1, duration: 0.35 })
-            depois(500, () => (a.livre = true))
+            depois(500, () => {
+              a.livre = true
+              a.el.classList.remove("trabalha")
+            })
           },
         })
       })
@@ -326,7 +330,7 @@ export function iniciaEnxame(): () => void {
   // ---------- laço
   let fase: "abertura" | "montando" = "abertura"
   const marca = div("enx-marca", raiz)
-  marca.innerHTML = `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#000"/><path d="M5 6h8l2 7v13h-5V15L5 6Zm22 0h-8l-2 7v13h5V15l5-9Z" fill="#e8261c"/></svg>`
+  marca.innerHTML = `<svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#000"/><path d="M4 7h4v14h4.5v4H4Z" fill="#f3eeec"/><path d="M14 7h4l2.5 8 2.5-8h4v18h-3.5V15l-2 6h-2l-2-6v10H14Z" fill="#e8261c"/></svg>`
 
   function tique(tempo: number) {
     const W = innerWidth, H = innerHeight
@@ -376,6 +380,7 @@ export function iniciaEnxame(): () => void {
         const s = Math.round((performance.now() - inicio) / 1000)
         q("[data-status]").textContent = `Montada por ${agentes.length} agentes em ${s} s`
         barra.classList.add("fim")
+        depois(6000, () => raiz.classList.add("quieto"))
       }
     }
     agentes.forEach((a, i) => {
@@ -415,6 +420,7 @@ export function iniciaEnxame(): () => void {
   Promise.all([espera(2200), Promise.race([Promise.all([document.fonts.ready, ...fotos]), espera(4500)])]).then(() => {
     gsap.to(marca, { opacity: 0, scale: 0.7, duration: 0.45, onComplete: () => marca.remove() })
     fase = "montando"
+    raiz.classList.add("montando")
     q("[data-status]").textContent = "Montando a página…"
   })
 

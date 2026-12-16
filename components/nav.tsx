@@ -32,8 +32,9 @@ export function Nav() {
       <div className="flex h-16 items-center justify-between px-5 min-[761px]:px-8">
         <a href="#inicio" className="sel flex min-h-11 items-center gap-2.5">
           <span aria-hidden className="grid size-8 place-items-center rounded-lg border border-fio-forte bg-black">
-            <svg viewBox="0 0 32 32" className="size-5" fill="var(--vermelho)">
-              <path d="M3 4h9l3 9v15H9V16L3 4Zm26 0h-9l-3 9v15h6V16l6-12Z" />
+            <svg viewBox="0 0 32 32" className="size-full">
+              <path d="M4 7h4v14h4.5v4H4Z" fill="var(--texto)" />
+              <path d="M14 7h4l2.5 8 2.5-8h4v18h-3.5V15l-2 6h-2l-2-6v10H14Z" fill="var(--vermelho)" />
             </svg>
           </span>
           <span className="font-cond text-xl tracking-wide">
