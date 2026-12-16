@@ -1,20 +1,11 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Rajdhani, Space_Mono } from "next/font/google"
+import { Anton, Caveat, Manrope } from "next/font/google"
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
 
-const rajdhani = Rajdhani({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-rajdhani",
-})
-
-const spaceMono = Space_Mono({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
-})
+const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton" })
+const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" })
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" })
 
 const siteUrl = "https://duhmarques.vercel.app"
 
@@ -103,15 +94,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
-      <body className={`${rajdhani.variable} ${spaceMono.variable} font-sans antialiased`}>
+    <html lang="pt-BR" className={`dark ${anton.variable} ${caveat.variable} ${manrope.variable}`}>
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange={false}>
-          {children}
-        </ThemeProvider>
+        {children}
       </body>
     </html>
   )

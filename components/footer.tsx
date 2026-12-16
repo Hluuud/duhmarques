@@ -1,40 +1,25 @@
-import type { LucideIcon } from "lucide-react"
+import { socialLinks } from "@/lib/social"
 
-interface SocialLink {
-  icon: LucideIcon
-  href: string
-  label: string
-}
-
-interface FooterProps {
-  socialLinks: SocialLink[]
-}
-
-export function Footer({ socialLinks }: FooterProps) {
+export function Footer() {
   return (
-    <footer className="border-t border-border bg-muted/30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="flex flex-col items-center gap-6">
-          <div className="flex items-center gap-6">
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-accent transition-colors"
-                aria-label={link.label}
-              >
-                <link.icon className="w-5 h-5" />
-              </a>
-            ))}
-          </div>
-
-          <div className="text-center space-y-2">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Luiz Eduardo Marques. Todos os direitos reservados.
-            </p>
-          </div>
+    <footer className="border-t border-fio">
+      <div className="conteiner flex flex-col items-center justify-between gap-4 py-8 min-[761px]:flex-row">
+        <p className="text-center text-sm text-texto-3">
+          © {new Date().getFullYear()} Luiz Eduardo Marques. Todos os direitos reservados.
+        </p>
+        <div className="flex gap-3">
+          {socialLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.label}
+              className="anel sel hover:bg-vermelho hover:text-white"
+            >
+              <link.icon className="size-5" />
+            </a>
+          ))}
         </div>
       </div>
     </footer>

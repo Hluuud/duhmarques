@@ -1,77 +1,100 @@
-"use client"
+import { ArrowDown, ArrowUpRight, Asterisk } from "lucide-react"
 
-import { useEffect, useState } from "react"
-import { Terminal } from "@/components/terminal"
-
-interface HeroProps {
-  onViewProjects: () => void
-}
-
-const terminalScript = [
-  {
-    command: "whoami",
-    output: [{ text: "luiz-eduardo-marques" }],
-  },
-  {
-    command: "cat especialidade.txt",
-    output: [{ text: "Automação de Processos • Infraestrutura • DevOps" }],
-  },
-  {
-    command: "systemctl status disponibilidade",
-    output: [{ text: "● active (running) — disponível para novos projetos", tone: "success" as const }],
-  },
+const numeros = [
+  { valor: "2+", texto: "Anos de Experiência" },
+  { valor: "10+", texto: "Projetos Concluídos" },
 ]
 
-export function Hero({ onViewProjects }: HeroProps) {
-  const [isVisible, setIsVisible] = useState(false)
-
-  useEffect(() => {
-    setIsVisible(true)
-  }, [])
-
+export function Hero() {
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16 overflow-hidden">
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-accent/5" />
-        <div className="absolute top-0 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl animate-float" />
-        <div
-          className="absolute bottom-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl animate-float"
-          style={{ animationDelay: "2s" }}
-        />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-accent/5 rounded-full blur-3xl animate-pulse" />
-      </div>
+    <section id="inicio" className="relative overflow-hidden pt-16">
+      <div className="relative flex flex-col px-5 pb-6 min-[761px]:px-8 min-[1100px]:h-[max(760px,calc(100svh-4rem))]">
+        <div className="flex flex-wrap items-start justify-between gap-3 pt-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-vermelho-texto">Automação & DevOps</p>
+            <p className="rotulo mt-1.5">Infraestrutura · IoT</p>
+          </div>
+          <p className="flex items-center gap-2 text-xs font-semibold text-texto-2">
+            <span className="size-2 rounded-full bg-vermelho" />
+            Disponível para novos projetos
+          </p>
+        </div>
 
-      <div className="max-w-5xl mx-auto text-center space-y-8 relative z-10">
-        <div
-          className={`space-y-6 transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-        >
-          <div className="space-y-2">
-            <p className="text-accent text-sm sm:text-base font-mono tracking-wider uppercase">Olá, eu sou</p>
-            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold text-balance tracking-tight text-foreground">
-              Luiz Eduardo
-              <br />
-              <span className="text-accent animate-glow">Marques</span>
+        <div aria-hidden className="@container mt-4 select-none">
+          <p className="bg-gradient-to-b from-[var(--titulo-topo)] to-[var(--titulo-pe)] bg-clip-text pt-[0.06em] text-center font-cond text-[25.6cqw] leading-[0.98] text-transparent">
+            PORTFÓLIO
+          </p>
+        </div>
+
+        {/* a foto fica na frente do título e some no preto */}
+        <div className="pointer-events-none relative z-10 mx-auto -mt-[13vw] aspect-square w-[min(112%,560px)] [mask-image:linear-gradient(to_bottom,black_68%,transparent_98%)] min-[1100px]:absolute min-[1100px]:bottom-12 min-[1100px]:left-1/2 min-[1100px]:mt-0 min-[1100px]:w-[min(47vw,82svh,780px)] min-[1100px]:-translate-x-1/2">
+          <img
+            src="/img/luiz-perfil.webp"
+            alt="Luiz Eduardo Marques"
+            width={900}
+            height={900}
+            fetchPriority="high"
+            className="size-full object-contain [filter:drop-shadow(-14px_0_34px_rgb(232_38_28/40%))_drop-shadow(16px_0_34px_rgb(62_110_255/28%))]"
+          />
+        </div>
+
+        <div className="relative z-20 -mt-20 flex flex-1 flex-col gap-10 min-[1100px]:absolute min-[1100px]:inset-x-8 min-[1100px]:bottom-[84px] min-[1100px]:mt-0 min-[1100px]:flex-row min-[1100px]:items-end min-[1100px]:justify-between">
+          <div className="min-[1100px]:w-[29%]">
+            <p className="inline-block -rotate-6 font-mao text-3xl font-semibold text-texto">Olá, eu sou</p>
+            <h1 className="mt-1 font-cond uppercase leading-[0.92]">
+              <span className="block text-[19vw] min-[761px]:text-[104px] min-[1100px]:text-[8.4vw] 2xl:text-[136px]">
+                Luiz
+              </span>
+              <span className="block text-[12vw] min-[761px]:text-[66px] min-[1100px]:text-[4.7vw] 2xl:text-[76px]">
+                Eduardo
+              </span>
+              <span className="block text-[12vw] min-[761px]:text-[66px] min-[1100px]:text-[4.7vw] 2xl:text-[76px]">
+                Marques<span className="pq" />
+              </span>
             </h1>
+            <p className="mt-4 text-lg font-bold text-vermelho-texto">Automação de Processos • Infraestrutura • DevOps</p>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-texto-2">
+              Profissional de tecnologia especializado em automação, DevOps e integração entre sistemas.
+            </p>
+            <a href="#projetos" className="botao sel mt-6 w-full min-[761px]:w-auto">
+              <span>Ver projetos</span>
+              <ArrowDown className="size-4" />
+            </a>
           </div>
 
-          <div className="max-w-xl mx-auto pt-2">
-            <Terminal lines={terminalScript} />
+          <div className="min-[1100px]:w-[20%]">
+            <span className="anel">
+              <Asterisk className="size-7" />
+            </span>
+            <p className="mt-4 text-xl font-extrabold leading-tight tracking-[-0.04em]">
+              Operações complexas.
+              <br />
+              Ecossistemas automatizados.
+            </p>
+            <dl className="mt-6 divide-y divide-fio border-y border-fio">
+              {numeros.map((n) => (
+                <div key={n.texto} className="flex flex-col-reverse py-4">
+                  <dt className="text-sm text-texto-2">{n.texto}</dt>
+                  <dd className="font-cond text-6xl leading-none text-vermelho-texto">{n.valor}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
 
-        <div
-          className={`transition-all duration-1000 delay-300 pt-4 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
-        >
-          <button
-            onClick={onViewProjects}
-            className="group inline-flex items-center gap-2 px-10 py-4 bg-accent text-accent-foreground rounded-lg font-semibold text-lg hover:bg-accent/90 hover:scale-105 transition-all duration-300 shadow-lg shadow-accent/20"
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-x-6 border-t border-fio pt-2 text-xs min-[1100px]:mt-auto font-semibold text-texto-3">
+          <a
+            href="https://github.com/Hluuud"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sel flex min-h-11 items-center gap-1.5 transition-colors hover:text-texto"
           >
-            Ver Projetos
-            <span className="group-hover:translate-x-1 transition-transform">→</span>
-          </button>
+            <span>Ver meu GitHub</span>
+            <ArrowUpRight className="size-4" />
+          </a>
+          <p>Projetos selecionados</p>
         </div>
-        {/* Removida a seta que indicava scroll para baixo */}
       </div>
-    </div>
+    </section>
   )
 }

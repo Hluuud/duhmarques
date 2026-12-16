@@ -3,8 +3,9 @@
 import type React from "react"
 
 import { useState } from "react"
-import { Send } from "lucide-react"
-import { motion } from "framer-motion"
+import { ArrowUpRight } from "lucide-react"
+import { Reveal } from "@/components/reveal"
+import { socialLinks } from "@/lib/social"
 
 const CONTACT_EMAIL = "luizeduardom58@gmail.com"
 
@@ -36,125 +37,79 @@ export function Contact() {
     }))
   }
 
+  const campo =
+    "w-full rounded-md border border-fio-forte bg-background px-4 py-3 text-base text-texto outline-none transition-colors placeholder:text-texto-3 focus:border-vermelho"
+
   return (
-    <div className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-2xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center space-y-4 mb-12"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">Contato</h2>
-          <p className="text-muted-foreground">Tem algum projeto em mente? Vamos conversar!</p>
-        </motion.div>
+    <section id="contato" className="border-t border-fio py-20 min-[761px]:py-28">
+      <div className="conteiner grid gap-14 min-[1100px]:grid-cols-2">
+        <Reveal>
+          <p className="rotulo">04 / Contato</p>
+          <h2 className="titulo-cond mt-4 min-[761px]:text-[80px]">
+            Tem algum projeto
+            <br />
+            <span className="text-vermelho-texto">em mente?</span>
+          </h2>
+          <p className="mt-6 text-lg text-texto-2">Vamos conversar!</p>
 
-        <motion.form
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          onSubmit={handleSubmit}
-          className="space-y-6"
-        >
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="space-y-2"
+          <ul className="mt-10 divide-y divide-fio border-y border-fio">
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-4 py-4"
+                >
+                  <span className="anel group-hover:bg-vermelho group-hover:text-white">
+                    <link.icon className="size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="rotulo block">{link.label}</span>
+                    <span className="mt-0.5 block break-words text-sm font-semibold">{link.value}</span>
+                  </span>
+                  <ArrowUpRight className="size-5 text-texto-3 transition group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-vermelho-texto" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={0.1}>
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-5 rounded-xl border border-fio bg-superficie p-6 min-[761px]:p-8"
           >
-            <label htmlFor="name" className="text-sm font-medium text-foreground">
-              Nome
+            <p className="text-2xl font-extrabold tracking-[-0.04em]">Me conta do seu projeto</p>
+            <label className="block space-y-2 text-sm font-semibold">
+              <span>Nome</span>
+              <input className={campo} type="text" name="name" value={formData.name} onChange={handleChange} required placeholder="Seu nome" />
             </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
-              placeholder="Seu nome"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-            className="space-y-2"
-          >
-            <label htmlFor="email" className="text-sm font-medium text-foreground">
-              E-mail
+            <label className="block space-y-2 text-sm font-semibold">
+              <span>E-mail</span>
+              <input className={campo} type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="seu@email.com" />
             </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
-              placeholder="seu@email.com"
-            />
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.5 }}
-            className="space-y-2"
-          >
-            <label htmlFor="message" className="text-sm font-medium text-foreground">
-              Ideia de projeto
+            <label className="block space-y-2 text-sm font-semibold">
+              <span>Ideia de projeto</span>
+              <textarea className={`${campo} resize-none`} name="message" value={formData.message} onChange={handleChange} required rows={6} placeholder="Descreva seu projeto ou dúvida..." />
             </label>
-            <textarea
-              id="message"
-              name="message"
-              value={formData.message}
-              onChange={handleChange}
-              required
-              rows={6}
-              className="w-full px-4 py-3 rounded-lg border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all resize-none"
-              placeholder="Descreva seu projeto ou dúvida..."
-            />
-          </motion.div>
+            <button type="submit" className="botao sel w-full">
+              <span>Enviar Mensagem</span>
+              <ArrowUpRight className="size-4" />
+            </button>
 
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.6 }}
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            type="submit"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent text-accent-foreground rounded-lg font-medium hover:bg-accent/90 transition-colors"
-          >
-            <Send className="w-4 h-4" />
-            Enviar Mensagem
-          </motion.button>
-
-          {status === "sent" && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3 }}
-              className="p-4 rounded-lg bg-accent/10 border border-accent/50 text-accent text-sm text-center"
-            >
-              Seu cliente de e-mail deve ter aberto com a mensagem pronta. Se não abriu, envie
-              diretamente para{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="underline font-medium">
-                {CONTACT_EMAIL}
-              </a>
-              .
-            </motion.div>
-          )}
-        </motion.form>
+            {status === "sent" && (
+              <p role="status" className="rounded-md border border-vermelho/50 bg-vermelho/10 p-4 text-center text-sm text-texto-2">
+                Seu cliente de e-mail deve ter aberto com a mensagem pronta. Se não abriu, envie diretamente para{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="font-medium text-texto underline">
+                  {CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            )}
+          </form>
+        </Reveal>
       </div>
-    </div>
+    </section>
   )
 }

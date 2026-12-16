@@ -17,12 +17,12 @@ Portfólio pessoal de **Luiz Eduardo Marques**, profissional de tecnologia espec
 ```
 app/
   page.tsx            # navegação fixa e composição das seções
-  layout.tsx           # metadata, fontes (Rajdhani/Space Mono), JSON-LD
+  layout.tsx           # metadata, fontes (Anton/Caveat/Manrope), JSON-LD
   opengraph-image.tsx   # imagem OG gerada dinamicamente
   robots.ts / sitemap.ts
 components/
-  hero.tsx              # hero com terminal simulado (efeito de digitação)
-  terminal.tsx          # componente de terminal reutilizável
+  hero.tsx              # hero com o nome e a foto recortada
+  nav.tsx, reveal.tsx   # navegação fixa e animação de entrada
   about.tsx, skills.tsx, projects.tsx, contact.tsx, footer.tsx
   ui/                   # componentes shadcn/ui
 ```

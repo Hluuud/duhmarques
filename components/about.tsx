@@ -1,89 +1,62 @@
-"use client"
-
-import { motion } from "framer-motion"
+import { Reveal } from "@/components/reveal"
 
 export function About() {
   return (
-    <div className="py-24 px-4 sm:px-6 lg:px-8 bg-muted/30">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl sm:text-5xl font-bold text-foreground">Sobre Mim</h2>
-        </motion.div>
+    <section id="sobre" className="border-t border-fio py-20 min-[761px]:py-28">
+      <div className="conteiner">
+        <Reveal>
+          <p className="rotulo">03 / Sobre Mim</p>
+          <h2 className="titulo-grot mt-4">
+            Automação, DevOps
+            <br />
+            e integração entre sistemas<span className="pq" />
+          </h2>
+        </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="space-y-6"
-          >
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Sou <span className="text-accent font-semibold">Luiz Eduardo Marques</span>, profissional de tecnologia especializado em 
-              automação, DevOps e integração entre sistemas.
+        <div className="mt-12 grid gap-10 min-[1100px]:grid-cols-[1.25fr_0.9fr_0.9fr] min-[1100px]:gap-8">
+          <Reveal className="space-y-5 text-[17px] leading-relaxed text-texto-2">
+            <p>
+              Sou <strong className="font-bold text-texto">Luiz Eduardo Marques</strong>, profissional de tecnologia
+              especializado em automação, DevOps e integração entre sistemas.
             </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Atuo no desenvolvimento de soluções escaláveis voltadas para automação de processos, observabilidade, infraestrutura
-              como código e integração entre ambientes, utilizando práticas modernas de DevOps e automações.
+            <p>
+              Atuo no desenvolvimento de soluções escaláveis voltadas para automação de processos, observabilidade,
+              infraestrutura como código e integração entre ambientes, utilizando práticas modernas de DevOps e
+              automações.
             </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Tenho experiência com infraestrutura, redes, cloud computing, segurança da informação, containers, automações com IoT
-              e workflows inteligentes, sempre buscando aumentar eficiência operacional, confiabilidade e escalabilidade dos ambientes.
+            <p>
+              Tenho experiência com infraestrutura, redes, cloud computing, segurança da informação, containers,
+              automações com IoT e workflows inteligentes, sempre buscando aumentar eficiência operacional,
+              confiabilidade e escalabilidade dos ambientes.
             </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              Minha missão é transformar operações complexas em ecossistemas automatizados, resilientes e inteligentes, conectando 
-              tecnologia, infraestrutura e automação para acelerar resultados.
-            </p>
+          </Reveal>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.5 }}
-              className="grid grid-cols-2 gap-6 pt-6"
-            >
-              <div className="space-y-1">
-                <p className="text-3xl font-bold text-accent">2+</p>
-                <p className="text-sm text-muted-foreground">Anos de Experiência</p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-3xl font-bold text-accent">10+</p>
-                <p className="text-sm text-muted-foreground">Projetos Concluídos</p>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="relative"
-          >
-            <div className="relative aspect-square rounded-2xl overflow-hidden border-4 border-accent shadow-2xl shadow-accent/20">
-              <img src="/sobre-mim.png" alt="Luiz Eduardo Marques" className="w-full h-full object-cover" />
-              {/* Overlay gradient */}
+          <Reveal delay={0.1}>
+            <div className="relative mx-auto aspect-[4/5] max-w-md overflow-hidden rounded-xl border border-fio-forte">
+              <img
+                src="/sobre-mim.png"
+                alt="Luiz Eduardo Marques"
+                loading="lazy"
+                className="size-full object-cover"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
             </div>
+          </Reveal>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ type: "spring", duration: 0.8, delay: 0.6 }}
-              className="absolute -bottom-6 -right-6 bg-accent text-accent-foreground px-6 py-3 rounded-lg shadow-lg font-semibold"
-            >
-              Marques
-            </motion.div>
-          </motion.div>
+          <Reveal delay={0.2} className="flex">
+            <blockquote className="flex w-full flex-col justify-between gap-10 rounded-xl bg-gradient-to-b from-[var(--card-topo)] to-[var(--card-pe)] p-7">
+              <span aria-hidden className="font-cond text-8xl leading-[0.6] text-white/30">
+                “
+              </span>
+              <p className="text-xl font-bold leading-snug tracking-[-0.02em]">
+                Minha missão é transformar operações complexas em ecossistemas automatizados, resilientes e
+                inteligentes, conectando tecnologia, infraestrutura e automação para acelerar resultados.
+              </p>
+              <footer className="-rotate-3 font-mao text-4xl font-semibold">Luiz Eduardo</footer>
+            </blockquote>
+          </Reveal>
         </div>
       </div>
-    </div>
+    </section>
   )
 }

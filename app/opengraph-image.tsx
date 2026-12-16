@@ -15,51 +15,16 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0a0a0a",
-          backgroundImage:
-            "radial-gradient(circle at 25% 25%, rgba(139,92,246,0.25), transparent 50%), radial-gradient(circle at 75% 75%, rgba(139,92,246,0.15), transparent 50%)",
+          backgroundColor: "#0b0909",
+          backgroundImage: "radial-gradient(circle at 80% 10%, rgba(232,38,28,0.32), transparent 55%)",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            padding: "20px 36px",
-            border: "2px solid rgba(139,92,246,0.5)",
-            borderRadius: 16,
-            marginBottom: 44,
-          }}
-        >
-          <div style={{ display: "flex", width: 14, height: 14, borderRadius: 999, backgroundColor: "#ef4444" }} />
-          <div
-            style={{
-              display: "flex",
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              backgroundColor: "#eab308",
-              marginLeft: 10,
-            }}
-          />
-          <div
-            style={{
-              display: "flex",
-              width: 14,
-              height: 14,
-              borderRadius: 999,
-              backgroundColor: "#22c55e",
-              marginLeft: 10,
-            }}
-          />
-          <span style={{ display: "flex", color: "#a1a1aa", fontSize: 22, marginLeft: 20 }}>luiz@automacao:~</span>
+        <div style={{ display: "flex", color: "#ff4a3d", fontSize: 26, letterSpacing: 8 }}>PORTFÓLIO</div>
+        <div style={{ display: "flex", color: "#f3eeec", fontSize: 76, fontWeight: 700, marginTop: 28 }}>
+          Luiz Eduardo Marques
+          <div style={{ display: "flex", width: 16, height: 16, backgroundColor: "#e8261c", marginLeft: 10, marginTop: 66 }} />
         </div>
-
-        <div style={{ display: "flex", color: "#fafafa", fontSize: 68, fontWeight: 700 }}>
-          Luiz Eduardo&nbsp;
-          <span style={{ display: "flex", color: "#8b5cf6" }}>Marques</span>
-        </div>
-
-        <div style={{ display: "flex", color: "#a1a1aa", fontSize: 30, marginTop: 24 }}>
+        <div style={{ display: "flex", color: "#b3abaa", fontSize: 30, marginTop: 24 }}>
           Automação · DevOps · Infraestrutura &amp; IoT
         </div>
       </div>
